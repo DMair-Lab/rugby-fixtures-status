@@ -1,6 +1,6 @@
 # Rugby Fixtures public status
 
-Separate public status page, version 1.0.1. Reuses the existing public projection and outage guidance. No main application data/source is included.
+Separate public status page, version 1.0.2. Reuses the existing public projection and outage guidance. No main application data/source is included.
 
 Only docs/ is published. No analytics, remote scripts, cookies, browser storage or application API calls. GitHub handles hosting/request metadata.
 
@@ -16,6 +16,6 @@ STATUS_SOURCE_CONFIG contains numeric website/database/calendars monitor identif
 
 ## Activation gates
 
-Read-only live acceptance, provider/account/retention review and owner activation approval remain required. A provider badge saying up is insufficient: paused checks must stay unknown. No ongoing polling schedule is enabled. If publishing stops, the client turns readings older than 15 minutes grey. Incident advice accepts fixed reviewed wording only. Automatic collection does not create incident narratives.
+Live read-only acceptance passed on 11 December 2026: all four source checks were paused and the public page remained unknown. Provider account/contract review and owner activation approval remain required. A provider badge saying up is insufficient: paused checks must stay unknown. No ongoing polling schedule is enabled. If publishing stops, the client turns readings older than 15 minutes grey. Incident advice accepts fixed reviewed wording only. Automatic collection does not create incident narratives.
 
 Hosting is free public GitHub Pages at its default github.io address, with no custom DNS or paid runner. Manual runs use four provider API reads, no Brevo emails and no direct database/fixture traffic. Any later schedule must be separately budgeted and approved. A status-site publisher failure cannot itself deliver an alert; the independent provider alerts remain the fallback after activation.
