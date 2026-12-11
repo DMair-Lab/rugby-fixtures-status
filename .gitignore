@@ -1,0 +1,4 @@
+private/
+test-results/
+.env*
+node_modules/

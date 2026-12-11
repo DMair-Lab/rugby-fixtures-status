@@ -1,0 +1,24 @@
+{
+  "state": "unknown",
+  "components": [
+    {
+      "id": "website",
+      "name": "Website",
+      "state": "unknown",
+      "checkedAt": null
+    },
+    {
+      "id": "calendars",
+      "name": "Calendars",
+      "state": "unknown",
+      "checkedAt": null
+    },
+    {
+      "id": "notifications",
+      "name": "Notifications",
+      "state": "unknown",
+      "checkedAt": null
+    }
+  ],
+  "incident": null
+}
