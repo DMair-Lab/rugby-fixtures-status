@@ -11,7 +11,7 @@ function render(data){
 }
 async function refresh(){
  const attempt=++requestGeneration;
- try{const response=await fetch('./status.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error();const data=await response.json();if(!Array.isArray(data.components))throw Error();if(attempt!==requestGeneration)return;last={checks:Object.fromEntries(data.components.map(row=>[row.id,row])),incident:data.incident?{...data.incident,reviewed:true,estimateConfirmed:true}:null};render(publicStatus(last));document.getElementById('checkNotice').textContent='Availability is checked periodically. Unknown status does not itself confirm an outage.';}
+ try{const response=await fetch('./status.json',{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error();const data=await response.json();if(!Array.isArray(data.components))throw Error();if(attempt!==requestGeneration)return;last={checks:Object.fromEntries(data.components.map(row=>[row.id,row])),incident:data.incident?{...data.incident,reviewed:true,estimateConfirmed:true}:null};render(publicStatus(last));document.getElementById('checkNotice').textContent='Status information is refreshed periodically. Unknown status does not itself confirm an outage.';}
  catch{if(attempt!==requestGeneration)return;const checks=Object.fromEntries(Object.keys(components).map(id=>[id,{...last.checks?.[id],state:'unknown'}]));render(publicStatus({...last,checks}));document.getElementById('checkNotice').textContent='Current status could not be confirmed. Previous incident advice is shown where available.';}
 }
 refresh();setInterval(refresh,60000);

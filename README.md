@@ -1,23 +1,21 @@
 # Rugby Fixtures public status
 
-Separate public status page, version 1.0.0. Reuses the existing Rugby Fixtures public projection and outage guidance. Main application data and source are not included.
+Separate public status page, version 1.0.1. Reuses the existing public projection and outage guidance. No main application data/source is included.
 
-Only docs/ is published by GitHub Pages. It contains five page/data assets plus .nojekyll. No analytics, third-party scripts, cookies, browser storage or live application API calls. GitHub itself handles hosting/request metadata.
+Only docs/ is published. No analytics, remote scripts, cookies, browser storage or application API calls. GitHub handles hosting/request metadata.
 
 ## Current state
 
-Monitoring is paused. All services intentionally display **Status not confirmed**. No background workflow, scheduled job, Brevo sending or credentials are configured in this repository. This is a safe public outage-information page, not a claim that automatic status collection is connected.
+Monitoring is paused. The workflow is manual-only: no schedule, email sending or monitor activation. Two restricted read-only provider keys and source identifiers are encrypted GitHub Actions secrets, never public code. The workflow runs only from main, uses pinned official actions, reads four fixed provider endpoints, and uploads only docs/. Raw responses are neither logged nor saved. Public repository collaborators can change workflows; only trusted maintainers should receive write access.
 
 ## Build and checks
 
-Use Node 24. No packages are installed. Run npm test and npm run build. The build optionally reads ignored private/status-input.json and writes only the explicit public projection. Missing input yields unknown; paused, stale or invalid states cannot establish availability. Browser reads are same-origin and use relative paths for project Pages hosting.
+Use Node 22 or later. No package installation is needed. npm test covers projections, stale data, paused checks, failures and credential separation. npm run build uses optional ignored private/status-input.json; node scripts/collect.mjs reads provider secrets from the environment. Missing/failed readings become unknown. Sources older than 15 minutes become unknown; email availability requires an unpaused receipt check and actual ping within 25 hours. Receipt checkedAt means provider verification time, not email arrival time.
 
-Before publishing, review git diff and git ls-files. Never add private/, .env files, raw provider responses, monitor IDs/URLs, mailbox addresses, tokens or application data. Do not copy the main repository into this one.
+STATUS_SOURCE_CONFIG contains numeric website/database/calendars monitor identifiers and receiptSlug. BETTERSTACK_READ_TOKEN is a team-limited read-only Incidents token. HEALTHCHECKS_READ_TOKEN is a project-limited read-only key. Never add raw responses, provider URLs/IDs, mailbox addresses, credentials or application data to this repository. There are no third-party npm dependencies.
 
-## Remaining activation gates
+## Activation gates
 
-Read-only provider collection with genuine check timestamps; private database contribution to Website; recent email receipt; missing/stale/provider-error and missed-publisher tests; provider/account/retention review; and owner activation approval. A public badge saying up is insufficient: it can report up for paused checks. Scheduling is deliberately absent until these pass.
+Read-only live acceptance, provider/account/retention review and owner activation approval remain required. A provider badge saying up is insufficient: paused checks must stay unknown. No ongoing polling schedule is enabled. If publishing stops, the client turns readings older than 15 minutes grey. Incident advice accepts fixed reviewed wording only. Automatic collection does not create incident narratives.
 
-The client turns readings older than 15 minutes grey. Incident advice uses fixed reviewed wording. No false check time is generated when publishing or loading a page.
-
-Hosting: GitHub Pages, public repository, default github.io address. No custom DNS, paid plan, scheduled collector or third-party credential integration is enabled. GitHub Pages uses its standard publishing build when the branch changes. GitHub Pages limits and privacy still apply.
+Hosting is free public GitHub Pages at its default github.io address, with no custom DNS or paid runner. Manual runs use four provider API reads, no Brevo emails and no direct database/fixture traffic. Any later schedule must be separately budgeted and approved. A status-site publisher failure cannot itself deliver an alert; the independent provider alerts remain the fallback after activation.
